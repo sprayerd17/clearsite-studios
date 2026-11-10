@@ -48,7 +48,7 @@ export default function QuotePage() {
             className="rise mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60"
             style={{ animationDelay: "240ms" }}
           >
-            {[`Websites from ${FROM_PRICE}`, "Yours outright", "No obligation"].map((t) => (
+            {[`One-page sites from ${FROM_PRICE}`,"Yours outright", "No obligation"].map((t) => (
               <li key={t} className="inline-flex items-center gap-2">
                 <Check size={15} strokeWidth={2.4} className="text-lime" />
                 {t}

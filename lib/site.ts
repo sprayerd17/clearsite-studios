@@ -41,7 +41,7 @@ export const PAYMENT_TERMS =
 /* ─── Pricing ───────────────────────────────────────────────────────────── */
 
 /** The one public price anchor. Everything else is quoted per project. */
-export const FROM_PRICE = "R800";
+export const FROM_PRICE = "R399";
 
 /** Where every "Get a quote" button points. Add ?service=website|redesign|store|workflow to preselect. */
 export const QUOTE_PATH = "/quote";

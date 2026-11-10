@@ -4,7 +4,7 @@
     {
       "name": "Basic website",
       "description": "One page: your services or catalogue, contact details and a WhatsApp button. Mobile responsive.",
-      "price": 800,
+      "price": 399,
       "autoAddFor": ["pages:1"]
     },
     {

@@ -22,7 +22,7 @@ import { FROM_PRICE, quoteHref, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing | ClearSite Studios",
-  description: `Websites from ${FROM_PRICE} once-off, and custom business workflows quoted per project. Every project gets a written quote — you own everything outright, with optional monthly hosting & support.`,
+  description: `One-page websites from ${FROM_PRICE} once-off, and custom business workflows quoted per project. Every project gets a written quote — you own everything outright, with optional monthly hosting & support.`,
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/pricing",
   },
@@ -147,7 +147,7 @@ export default function PricingPage() {
                     <span className="text-sm text-white/50">from</span>
                     <span className="text-6xl font-semibold tracking-tightest sm:text-7xl">{FROM_PRICE}</span>
                   </p>
-                  <p className="mt-2 text-sm text-white/50">once-off build price</p>
+                  <p className="mt-2 text-sm text-white/50">one-page website · once-off build price</p>
                   <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/65">
                     A simple one-page site: your services or catalogue, contact details and a WhatsApp
                     button. Ideal for tradespeople and small service businesses that need to look
@@ -259,7 +259,7 @@ export default function PricingPage() {
                   What it typically costs <span className="serif-accent">elsewhere.</span>
                 </>
               }
-              intro={`The same builds from other South African designers and agencies. ClearSite quotes start from ${FROM_PRICE}.`}
+              intro={`The same builds from other South African designers and agencies. At ClearSite, a one-page website starts from ${FROM_PRICE}.`}
             />
 
             <div className="anim-fade-up mt-12 overflow-x-auto rounded-3xl border border-line bg-white shadow-card">

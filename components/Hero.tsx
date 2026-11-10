@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrowserFrame, PhoneFrame } from "./Frames";
 import { ArrowRight, Check, MapPin, Smartphone, WhatsApp } from "./icons";
+import { FROM_PRICE } from "@/lib/site";
 
 function Toast({
   icon,
@@ -103,7 +104,7 @@ export default function Hero() {
           className="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-white/45"
           style={{ animationDelay: "320ms" }}
         >
-          {["Websites from R800", "Yours outright", "No lock-in"].map((t) => (
+          {[`One-page sites from ${FROM_PRICE}`, "Yours outright", "No lock-in"].map((t) => (
             <li key={t} className="inline-flex items-center gap-1.5">
               <Check size={14} strokeWidth={2.25} className="text-lime" />
               {t}
