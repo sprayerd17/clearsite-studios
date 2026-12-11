@@ -66,9 +66,35 @@ export type Project = {
   url: string;
   /** Domain shown in the browser frame. */
   domain: string;
+  /** What the site actually does — shown as chips on the card. */
+  highlights?: string[];
 };
 
 export const clientWork: Project[] = [
+  {
+    name: "Erasmus Cricket Academy",
+    kind: "Client website",
+    industry: "Sports Coaching",
+    description:
+      "A booking system for a Gauteng cricket academy run by two brothers. Players sign up, pick a session from both coaches' shared calendar, and every lesson lands on one monthly invoice — no cash at the nets.",
+    screenshot: "/work/erasmus.webp",
+    screenshotAlt: "Erasmus Cricket Academy booking calendar showing open coaching sessions",
+    url: "https://erasmuscricketacademy.co.za",
+    domain: "erasmuscricketacademy.co.za/book",
+    highlights: ["Online bookings", "Shared coach calendar", "Player accounts", "Monthly invoicing"],
+  },
+  {
+    name: "Willow Exchange",
+    kind: "Client website",
+    industry: "Retail · Cricket Gear",
+    description:
+      "An online store for premium English willow cricket bats, knocked in and match ready before they ship. Customers browse the stock, check out with EFT and get their bat couriered anywhere in South Africa.",
+    screenshot: "/work/willowexchange.webp",
+    screenshotAlt: "Willow Exchange online cricket bat store homepage",
+    url: "https://willowexchange.co.za",
+    domain: "willowexchange.co.za",
+    highlights: ["Online store", "Cart & EFT checkout", "Nationwide delivery"],
+  },
   {
     name: "Hooked by Bella",
     kind: "Client website",
@@ -79,6 +105,7 @@ export const clientWork: Project[] = [
     screenshotAlt: "Hooked by Bella website homepage",
     url: "https://hookedbybella.co.za",
     domain: "hookedbybella.co.za",
+    highlights: ["Online shop", "Shop by category", "Customer accounts"],
   },
   {
     name: "Beaver Tree Felling & Gardening",
@@ -90,6 +117,7 @@ export const clientWork: Project[] = [
     screenshotAlt: "Beaver Tree Felling & Gardening Services website homepage",
     url: "https://beavertreefellinggardeningservices.co.za",
     domain: "beavertreefellinggardeningservices.co.za",
+    highlights: ["Services showcase", "Project gallery", "Free quote requests"],
   },
 ];
 

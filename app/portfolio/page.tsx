@@ -14,7 +14,7 @@ import { clientWork, mathly, radSteps } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Work | Clearsite Studios Portfolio",
   description:
-    "Live websites built for South African businesses, a custom job and invoicing workflow for RAD Cricket, and Mathly — a personal project by founder Divan Bosman.",
+    "Live websites, online stores and a coaching booking system built for South African businesses, a custom job and invoicing workflow for RAD Cricket, and Mathly — a personal project by founder Divan Bosman.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/portfolio",
   },
@@ -34,7 +34,7 @@ export default function PortfolioPage() {
             Real work, <span className="serif-accent text-lime">running right now.</span>
           </>
         }
-        intro="Live websites built for real South African businesses — open them and see for yourself. Alongside them: a custom workflow system, and Mathly, a personal project of mine."
+        intro="Live websites, online stores and a booking system built for real South African businesses — open them and see for yourself. Alongside them: a custom workflow system, and Mathly, a personal project of mine."
       />
 
       <main className="flex-1">

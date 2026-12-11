@@ -55,8 +55,17 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
           <KindBadge kind={project.kind} />
         </div>
         <h3 className="mt-3 text-2xl tracking-tight text-ink">{project.name}</h3>
-        <p className="prose-muted mt-2 flex-1 text-[15px]">{project.description}</p>
-        <span className="link-arrow mt-5 text-ink">
+        <p className="prose-muted mt-2 text-[15px]">{project.description}</p>
+        {project.highlights && (
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="What it does">
+            {project.highlights.map((h) => (
+              <li key={h} className="chip">
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
+        <span className="link-arrow mt-auto pt-5 text-ink">
           Visit the live site
           <ArrowUpRight size={15} />
         </span>
