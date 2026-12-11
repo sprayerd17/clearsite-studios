@@ -12,6 +12,7 @@ import {
   Table,
   Workflow,
 } from "./icons";
+import { READYYET_FROM, readyYetLink } from "@/lib/site";
 
 const workflowRows = [
   { label: "Quote sent", meta: "WhatsApp link · 10:02", done: true },
@@ -176,6 +177,15 @@ export default function Services() {
                 See a real workflow I built
                 <ArrowUpRight size={15} />
               </Link>
+              <a
+                href={readyYetLink("services")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow text-sm text-white/40 hover:text-lime"
+              >
+                Need one off the shelf? Try ReadyYet, from {READYYET_FROM}/month
+                <ArrowUpRight size={14} />
+              </a>
             </div>
           </article>
 

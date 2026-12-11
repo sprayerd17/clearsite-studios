@@ -29,6 +29,7 @@ import {
   X,
 } from "./icons";
 import { WORKFLOW_MESSAGE, radSteps, whatsappLink } from "@/lib/site";
+import ReadyYetCallout from "./ReadyYetCallout";
 
 const STEP_MS = 6500;
 
@@ -323,6 +324,9 @@ export default function WorkflowShowcase() {
             ))}
           </div>
         </div>
+
+        {/* ── Off-the-shelf alternative ──────────────────────────────── */}
+        <ReadyYetCallout />
       </div>
 
       <style>{`@keyframes _progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }`}</style>

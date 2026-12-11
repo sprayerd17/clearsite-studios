@@ -9,12 +9,12 @@ import Contact from "@/components/Contact";
 import { PhoneFrame } from "@/components/Frames";
 import { FeatureProjectCard, ProjectCard } from "@/components/ProjectCard";
 import { ArrowRight, Check } from "@/components/icons";
-import { clientWork, mathly, radSteps } from "@/lib/site";
+import { clientWork, mathly, radSteps, readyYet } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Work | Clearsite Studios Portfolio",
   description:
-    "Live websites, online stores and a coaching booking system built for South African businesses, a custom job and invoicing workflow for RAD Cricket, and Mathly — a personal project by founder Divan Bosman.",
+    "Live websites, online stores and a coaching booking system built for South African businesses, a custom job and invoicing workflow for RAD Cricket, and two products built and run by founder Divan Bosman: ReadyYet and Mathly.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/portfolio",
   },
@@ -34,7 +34,7 @@ export default function PortfolioPage() {
             Real work, <span className="serif-accent text-lime">running right now.</span>
           </>
         }
-        intro="Live websites, online stores and a booking system built for real South African businesses — open them and see for yourself. Alongside them: a custom workflow system, and Mathly, a personal project of mine."
+        intro="Live websites, online stores and a booking system built for real South African businesses — open them and see for yourself. Alongside them: a custom workflow system, and two products I built and run myself — ReadyYet and Mathly."
       />
 
       <main className="flex-1">
@@ -116,6 +116,24 @@ export default function PortfolioPage() {
                   className={`relative w-1/3 ${i === 1 ? "-translate-y-8 sm:-translate-y-12" : ""}`}
                 />
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Own product ─────────────────────────────────────────────── */}
+        <section className="section bg-paper">
+          <div className="container-site">
+            <SectionHeading
+              eyebrow="My own product"
+              title={
+                <>
+                  One client&apos;s system, <span className="serif-accent">ready for every trade.</span>
+                </>
+              }
+              intro="ReadyYet began as the job and invoice system I built for RAD Cricket. I rebuilt it so any trade can sign up and run their quotes, invoices and jobs from their phone — no custom build needed. It's a monthly subscription, separate from the websites and workflows I build for clients."
+            />
+            <div className="mt-12">
+              <FeatureProjectCard project={readyYet} />
             </div>
           </div>
         </section>

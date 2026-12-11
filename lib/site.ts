@@ -57,7 +57,7 @@ export const WORKFLOW_MESSAGE =
 
 export type Project = {
   name: string;
-  kind: "Client website" | "Personal project";
+  kind: "Client website" | "Personal project" | "Own product";
   industry: string;
   description: string;
   /** Path under /public. */
@@ -131,6 +131,34 @@ export const mathly: Project = {
   screenshotAlt: "Mathly maths education platform homepage",
   url: MATHLY_URL,
   domain: "mathly.co.za",
+};
+
+/* ─── ReadyYet — Divan's own subscription product ───────────────────────── */
+
+/**
+ * ReadyYet's Starter price. It's a separate product with its own pricing —
+ * keep this in step with readyyet.co.za whenever that changes.
+ */
+export const READYYET_FROM = "R229";
+
+/**
+ * Every link to ReadyYet is tagged with where on this site it was clicked,
+ * so referrals from ClearSite can be told apart once ReadyYet records them.
+ */
+export function readyYetLink(placement: "portfolio" | "workflows" | "services"): string {
+  return `https://readyyet.co.za/?utm_source=clearsitestudios&utm_medium=referral&utm_content=${placement}`;
+}
+
+export const readyYet: Project = {
+  name: "ReadyYet",
+  kind: "Own product",
+  industry: "Software for trades",
+  description: `Quotes, invoices and job tracking for South African plumbers, electricians, mechanics and repairers. It started as the system I built for RAD Cricket — ReadyYet makes it ready for any trade to sign up and use the same day, from ${READYYET_FROM} a month.`,
+  screenshot: "/work/readyyet-app.webp",
+  screenshotAlt: "ReadyYet jobs list for a demo plumbing business, with statuses and due dates",
+  url: readyYetLink("portfolio"),
+  domain: "readyyet.co.za",
+  highlights: ["Quotes from your price list", "One-tap invoices", "Automatic customer emails", "Jobs assigned to your team"],
 };
 
 /* ─── Workflow case study ───────────────────────────────────────────────── */

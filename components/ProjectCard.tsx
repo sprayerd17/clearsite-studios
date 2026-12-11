@@ -2,7 +2,28 @@ import Image from "next/image";
 import type { Project } from "@/lib/site";
 import { ArrowUpRight } from "./icons";
 
+function Highlights({ items }: { items?: string[] }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="What it does">
+      {items.map((h) => (
+        <li key={h} className="chip">
+          {h}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function KindBadge({ kind }: { kind: Project["kind"] }) {
+  if (kind === "Own product") {
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-lime">
+        <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+        My own product
+      </span>
+    );
+  }
   return kind === "Personal project" ? (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[11px] font-semibold text-ink">
       <span className="h-1.5 w-1.5 rounded-full bg-ink" />
@@ -56,15 +77,7 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
         </div>
         <h3 className="mt-3 text-2xl tracking-tight text-ink">{project.name}</h3>
         <p className="prose-muted mt-2 text-[15px]">{project.description}</p>
-        {project.highlights && (
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="What it does">
-            {project.highlights.map((h) => (
-              <li key={h} className="chip">
-                {h}
-              </li>
-            ))}
-          </ul>
-        )}
+        <Highlights items={project.highlights} />
         <span className="link-arrow mt-auto pt-5 text-ink">
           Visit the live site
           <ArrowUpRight size={15} />
@@ -74,7 +87,7 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
   );
 }
 
-/** Wide card: details left, screenshot right. Used for Mathly. */
+/** Wide card: details left, screenshot right. Used for Mathly and ReadyYet. */
 export function FeatureProjectCard({ project }: { project: Project }) {
   return (
     <a
@@ -94,6 +107,7 @@ export function FeatureProjectCard({ project }: { project: Project }) {
           <span className="serif-accent text-muted">.</span>
         </h3>
         <p className="prose-muted mt-3 text-[15px]">{project.description}</p>
+        <Highlights items={project.highlights} />
         <span className="link-arrow mt-6 text-ink">
           Visit {project.domain}
           <ArrowUpRight size={15} />
