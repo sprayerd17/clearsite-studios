@@ -125,12 +125,13 @@ export default function Hero() {
               className="absolute -inset-x-16 -top-10 bottom-1/3 rounded-full opacity-70 blur-3xl"
               style={{ background: "radial-gradient(closest-side, rgba(198,242,78,0.18), transparent)" }}
             />
+            {/* No `priority` on these two: the headline is the largest paint, and a <head>
+                preload of the images slows the CSS on phones, where they sit below the fold. */}
             <div className="relative mr-[16%] sm:mr-[20%]">
               <BrowserFrame
                 src="/work/beaver.webp"
                 alt="Beaver Tree Felling & Gardening Services website, built by ClearSite Studios"
                 domain="beavertreefellinggardeningservices.co.za"
-                priority
                 sizes="(max-width: 768px) 85vw, 880px"
               />
             </div>
@@ -139,7 +140,6 @@ export default function Hero() {
               <PhoneFrame
                 src="/work/beaver-mobile.webp"
                 alt="Beaver Tree Felling & Gardening Services website on a phone, built by ClearSite Studios"
-                priority
                 sizes="(max-width: 768px) 36vw, 290px"
               />
             </div>
