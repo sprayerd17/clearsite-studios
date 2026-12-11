@@ -54,7 +54,7 @@ const logo = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200"
     <rect x="1.5" y="1.5" width="16" height="16" rx="4.5" fill="none" stroke="rgba(10,11,13,0.45)" stroke-width="1.6"/>
     <rect x="9.5" y="9.5" width="17" height="17" rx="4.5" fill="${LIME}"/>
   </g>
-  <text x="390" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="700" fill="${INK}" letter-spacing="-3">Clearsite<tspan font-weight="400" fill="#5c6169"> Studios</tspan></text>
+  <text x="390" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="700" fill="${INK}" letter-spacing="-3">ClearSite<tspan font-weight="400" fill="#5c6169"> Studios</tspan></text>
 </svg>`;
 await sharp(Buffer.from(logo)).png().toFile(path.join(publicDir, "clearsite-studios-logo.png"));
 await sharp(Buffer.from(logo)).webp({ quality: 90 }).toFile(path.join(publicDir, "clearsite-studios-logo.webp"));

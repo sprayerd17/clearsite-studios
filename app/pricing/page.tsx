@@ -80,13 +80,6 @@ const ownership = [
   },
 ];
 
-const market = [
-  { label: "Single-page website", market: "R3,765", agency: "R5,000+" },
-  { label: "5-page website", market: "R6,254", agency: "R15,000+" },
-  { label: "10-page website", market: "R14,780", agency: "R40,000+" },
-  { label: "Online store", market: "R27,980+", agency: "R40,000+" },
-];
-
 export default function PricingPage() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -246,60 +239,6 @@ export default function PricingPage() {
               A custom domain is the only separate cost, paid directly to the registrar. I don&apos;t
               mark it up and I don&apos;t hold it for you.
             </p>
-          </div>
-        </section>
-
-        {/* ── Market comparison ───────────────────────────────────────── */}
-        <section className="section bg-paper">
-          <div className="container-site">
-            <SectionHeading
-              eyebrow="Compare"
-              title={
-                <>
-                  What it typically costs <span className="serif-accent">elsewhere.</span>
-                </>
-              }
-              intro={`The same builds from other South African designers and agencies. At ClearSite, a one-page website starts from ${FROM_PRICE}.`}
-            />
-
-            <div className="anim-fade-up mt-12 overflow-x-auto rounded-3xl border border-line bg-white shadow-card">
-              <table className="w-full min-w-[520px] border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-line">
-                    <th className="px-6 py-5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                      Project
-                    </th>
-                    <th className="px-6 py-5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                      SA market average
-                    </th>
-                    <th className="px-6 py-5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                      Agency pricing
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {market.map((row, i) => (
-                    <tr key={row.label} className={i === market.length - 1 ? "" : "border-b border-line"}>
-                      <td className="px-6 py-5 text-[15px] font-medium text-ink">{row.label}</td>
-                      <td className="px-6 py-5 text-[15px] text-muted">{row.market}</td>
-                      <td className="px-6 py-5 text-[15px] text-muted">{row.agency}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="anim-fade-up mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-lime-soft/70 px-6 py-5 sm:flex-row sm:items-center">
-              <p className="text-[15px] text-ink">
-                <span className="font-semibold">Find out what yours would cost.</span>{" "}
-                <span className="text-ink/70">Written quote, no obligation, usually within 1 business day.</span>
-              </p>
-              <Link href={quoteHref()} className="btn-ink btn-sm shrink-0">
-                Get a quote
-                <ArrowRight size={15} className="btn-arrow" />
-              </Link>
-            </div>
-            <p className="mt-4 text-sm text-muted-light">All prices exclude domain registration if required.</p>
           </div>
         </section>
 

@@ -25,7 +25,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Clearsite Studios | Get In Touch",
+  title: "Contact ClearSite Studios | Get In Touch",
   description:
     "WhatsApp or call Divan directly about a website or a custom business workflow. Based in South Africa.",
   alternates: {

@@ -61,7 +61,7 @@ export default function OpengraphImage() {
               />
             </div>
             <div style={{ display: "flex", fontSize: 32, fontWeight: 700, color: "#fff", letterSpacing: "-0.03em" }}>
-              Clearsite
+              ClearSite
               <span style={{ color: "rgba(255,255,255,0.5)", fontWeight: 400, marginLeft: 8 }}>Studios</span>
             </div>
           </div>

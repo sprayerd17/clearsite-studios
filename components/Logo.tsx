@@ -42,7 +42,7 @@ export function LogoMark({ size = 26, tone = "dark" }: { size?: number; tone?: "
 
 export default function Logo({ tone = "dark", className = "", showWordmark = true }: LogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="Clearsite Studios">
+    <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="ClearSite Studios">
       <LogoMark tone={tone} />
       {showWordmark && (
         <span
@@ -50,7 +50,7 @@ export default function Logo({ tone = "dark", className = "", showWordmark = tru
             tone === "light" ? "text-white" : "text-ink"
           }`}
         >
-          Clearsite
+          ClearSite
           <span className={tone === "light" ? "font-normal text-white/55" : "font-normal text-muted"}>
             {" "}
             Studios

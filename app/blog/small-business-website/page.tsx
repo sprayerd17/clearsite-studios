@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "5 Reasons Your Small Business Needs a Website in 2026 | Clearsite Studios",
+  title: "5 Reasons Your Small Business Needs a Website in 2026 | ClearSite Studios",
   description: "Still relying on social media alone? Here is why a professional website is the smartest investment your South African business can make this year.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/blog/small-business-website",
@@ -79,7 +79,7 @@ export default function ArticlePage() {
                     Ready to get your business <span className="serif-accent text-lime">online?</span>
                   </h2>
                   <p className="mt-4 text-[15.5px] leading-relaxed text-white/55">
-                    Get in touch with Clearsite Studios today for a free, no-obligation quote.
+                    Get in touch with ClearSite Studios today for a free, no-obligation quote.
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Link href="/quote" className="btn-lime">

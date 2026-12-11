@@ -96,7 +96,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.06] pt-8 text-[13px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {year} Clearsite Studios. All rights reserved.</p>
+          <p>&copy; {year} ClearSite Studios. All rights reserved.</p>
           <div className="flex items-center gap-6 sm:pr-20">
             <Link href="/privacy" className="hover:text-white">
               Privacy

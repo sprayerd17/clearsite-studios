@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Why Mobile-Friendly Design Is No Longer Optional | Clearsite Studios",
+  title: "Why Mobile-Friendly Design Is No Longer Optional | ClearSite Studios",
   description: "Over 60% of web traffic comes from phones. Here is what a poor mobile experience is costing your South African business right now.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/blog/mobile-friendly-design",
@@ -31,7 +31,7 @@ const sections = [
     body: "Text that's too small to read, buttons that are too close together to tap, images that stretch or break the layout, and pages that take forever to load. Any one of these sends potential clients straight to a competitor.",
   },
   {
-    title: "What we do at Clearsite Studios",
+    title: "What we do at ClearSite Studios",
     body: "Every website we build is designed mobile-first — meaning we start with the phone experience and build up from there. Your clients get a smooth, fast, professional experience no matter what device they're using.",
   },
 ];

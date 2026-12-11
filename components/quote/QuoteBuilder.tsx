@@ -7,6 +7,7 @@ import { submitBrief, type BriefInput, type SubmitResult } from "@/app/quote/act
 import { BUDGETS, PREFERRED_CONTACT, SERVICES, TIMELINES, briefSummary, visibleQuestions, type Question } from "@/lib/quote/brief";
 import type { PreferredContact, ServiceKey } from "@/lib/quote/types";
 import { whatsappLink } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import {
   ArrowLeft,
   ArrowRight,
@@ -271,6 +272,9 @@ export default function QuoteBuilder() {
 
     submitted.current = true;
     clearDraft();
+    // GA4's standard "lead" event — no personal details. Mark it as a key event in GA4 to
+    // count quote requests (and import it into Google Ads as a conversion).
+    trackEvent("generate_lead", { form: "quote", services: input.services.join(",") });
 
     setStatus("redirecting");
     router.push(`/q/${result.token}?new=1`);

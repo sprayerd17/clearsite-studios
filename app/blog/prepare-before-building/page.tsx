@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import { ArrowRight, Check } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "What to Prepare Before Building Your Website | Clearsite Studios",
+  title: "What to Prepare Before Building Your Website | ClearSite Studios",
   description: "A simple checklist of what to have ready before your first conversation with a web designer. Save time and money with these preparation tips.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/blog/prepare-before-building",
@@ -88,7 +88,7 @@ export default function ArticlePage() {
                     Got the basics <span className="serif-accent text-lime">ready?</span>
                   </h2>
                   <p className="mt-4 text-[15.5px] leading-relaxed text-white/55">
-                    At Clearsite Studios we guide you through every step — but coming in with the basics ready makes a real difference.
+                    At ClearSite Studios we guide you through every step — but coming in with the basics ready makes a real difference.
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Link href="/quote" className="btn-lime">

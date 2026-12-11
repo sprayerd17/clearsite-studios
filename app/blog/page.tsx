@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import { ArrowUpRight, Clock } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Tips & Insights | Clearsite Studios Blog",
+  title: "Tips & Insights | ClearSite Studios Blog",
   description: "Practical web design and business tips to help South African small businesses grow their online presence.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/blog",

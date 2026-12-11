@@ -50,7 +50,7 @@ export default function Navbar() {
               : "border-white/[0.06] bg-ink/40 backdrop-blur-md"
           }`}
         >
-          <Link href="/" className="shrink-0 transition-opacity hover:opacity-80" aria-label="Clearsite Studios home">
+          <Link href="/" className="shrink-0 transition-opacity hover:opacity-80" aria-label="ClearSite Studios home">
             <Logo tone="light" />
           </Link>
 

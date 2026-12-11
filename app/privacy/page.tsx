@@ -6,8 +6,8 @@ import { Calendar } from "@/components/icons";
 import { EMAIL, MAIL_LINK } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Clearsite Studios",
-  description: "Clearsite Studios privacy policy. How we collect, use and protect your information.",
+  title: "Privacy Policy | ClearSite Studios",
+  description: "ClearSite Studios privacy policy. How we collect, use and protect your information.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/privacy",
   },
@@ -26,7 +26,7 @@ const sections: Section[] = [
     number: "01",
     title: "Introduction",
     content:
-      "At Clearsite Studios, we are committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your personal data.",
+      "At ClearSite Studios, we are committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your personal data.",
   },
   {
     number: "02",
@@ -46,7 +46,7 @@ const sections: Section[] = [
     number: "03",
     title: "Your Project Page",
     content:
-      "When you request a quote, you get a private project page with an unguessable link. Your quote, invoices and uploads are shown there, so keep the link to yourself. Only Clearsite Studios can see your details in our admin system, and your information is stored securely with Google Firebase. We keep it for as long as we work together and as required for tax and accounting records, and you can ask us to delete it at any time.",
+      "When you request a quote, you get a private project page with an unguessable link. Your quote, invoices and uploads are shown there, so keep the link to yourself. Only ClearSite Studios can see your details in our admin system, and your information is stored securely with Google Firebase. We keep it for as long as we work together and as required for tax and accounting records, and you can ask us to delete it at any time.",
   },
   {
     number: "04",
@@ -56,9 +56,9 @@ const sections: Section[] = [
   },
   {
     number: "05",
-    title: "Cookies",
+    title: "Cookies & Browser Storage",
     content:
-      "We use basic cookies to improve your browsing experience on our site. These cookies do not collect personally identifiable information. By continuing to use our site, you consent to our use of cookies. You can disable cookies through your browser settings at any time.",
+      "Analytics and advertising cookies (Google Analytics and Google Ads) are only set if you tap Accept on the cookie banner. If you decline, they stay off and the site works exactly the same. Your choice is remembered in your browser so you aren't asked again — clear this site's data in your browser settings to change it. While you fill in the quote form, your answers are kept in that browser tab so a reload doesn't lose them; they are cleared when you send the request or close the tab.",
   },
   {
     number: "06",
@@ -66,8 +66,11 @@ const sections: Section[] = [
     content:
       "We use the following third-party services to operate this website:",
     list: [
-      "Google Firebase — used to store quote requests, project pages and uploaded files securely.",
-      "Google Analytics — used to understand how visitors interact with our site. Data collected is anonymous and aggregated.",
+      "Google Firebase — stores quote requests, project pages and uploaded files securely.",
+      "Vercel — hosts this website. Like any web host, it processes basic technical data such as IP addresses to deliver pages and keep the site secure.",
+      "Email and phone notifications — when you send a quote request or use your project page (for example accepting a quote or uploading proof of payment), a short summary is sent to our own inbox and phone so we can reply quickly.",
+      "WhatsApp — if you message us on WhatsApp, that conversation is handled by WhatsApp (Meta) under its own privacy policy.",
+      "Google Analytics and Google Ads — only if you accept cookies. They show us which pages are useful and whether our adverts lead to quote requests. We never send them your name, email address or phone number.",
     ],
   },
   {
@@ -101,7 +104,7 @@ export default function PrivacyPage() {
       >
         <span className="chip-dark font-mono uppercase tracking-[0.12em]">
           <Calendar size={13} />
-          Last updated: April 2026
+          Last updated: December 2026
         </span>
       </PageHero>
 
@@ -146,7 +149,7 @@ export default function PrivacyPage() {
                             {EMAIL}
                           </a>
                         </p>
-                        <p>Clearsite Studios is based in South Africa.</p>
+                        <p>ClearSite Studios is based in South Africa.</p>
                       </div>
                     )}
                   </div>

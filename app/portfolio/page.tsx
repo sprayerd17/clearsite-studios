@@ -12,7 +12,7 @@ import { ArrowRight, Check } from "@/components/icons";
 import { clientWork, mathly, radSteps, readyYet } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Work | Clearsite Studios Portfolio",
+  title: "Our Work | ClearSite Studios Portfolio",
   description:
     "Live websites, online stores and a coaching booking system built for South African businesses, a custom job and invoicing workflow for RAD Cricket, and two products built and run by founder Divan Bosman: ReadyYet and Mathly.",
   alternates: {

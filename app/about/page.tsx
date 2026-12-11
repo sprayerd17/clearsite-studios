@@ -18,9 +18,9 @@ import {
 import { MATHLY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Clearsite Studios | South African Web Design & Workflow Studio",
+  title: "About ClearSite Studios | South African Web Design & Workflow Studio",
   description:
-    "Clearsite Studios is a solo studio based in Cape Town, South Africa. We build clean, affordable, professional websites and custom business workflows for small businesses.",
+    "ClearSite Studios is a solo studio based in Cape Town, South Africa. We build clean, affordable, professional websites and custom business workflows for small businesses.",
   alternates: {
     canonical: "https://www.clearsitestudios.co.za/about",
   },
@@ -64,7 +64,7 @@ export default function AboutPage() {
 
                 <div className="mt-8 space-y-5 text-[16.5px] leading-relaxed text-muted">
                   <p>
-                    Clearsite Studios is a solo web design and development studio based in South
+                    ClearSite Studios is a solo web design and development studio based in South
                     Africa, built on one simple belief — every small business deserves a
                     professional online presence without the big agency price tag.
                   </p>
@@ -83,7 +83,7 @@ export default function AboutPage() {
                   <p>
                     Based in South Africa and proudly serving local businesses, I understand what
                     it takes to stand out in your market. Fast turnaround, fair pricing, and
-                    personal service — that&apos;s the Clearsite Studios promise.
+                    personal service — that&apos;s the ClearSite Studios promise.
                   </p>
                 </div>
 
