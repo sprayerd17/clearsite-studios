@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Check } from "@/components/icons";
 import { LogoMark } from "@/components/Logo";
-import { formatDate, lineTotal, monthlyAmount, quoteExpiresAt, totals } from "@/lib/quote/leads";
+import { discountName, discountPercentOf, formatDate, lineTotal, monthlyAmount, quoteExpiresAt, totals } from "@/lib/quote/leads";
 import { formatRand } from "@/lib/quote/money";
 import { displayPhone } from "@/lib/quote/phone";
 import type { Settings } from "@/lib/quote/types";
@@ -42,7 +42,20 @@ export default function ProjectDocument({
   let highlight: SumRow;
   let paid = false;
 
+  // Subtotal and discount lines, when the quote has a discount.
+  const discountRows: SumRow[] =
+    t.discount > 0
+      ? [
+          { label: "Subtotal", value: formatRand(t.subtotal) },
+          {
+            label: `${discountName(lead.quote)} (${discountPercentOf(lead.quote)}% off)`,
+            value: `−${formatRand(t.discount)}`,
+          },
+        ]
+      : [];
+
   if (kind === "quote") {
+    before = discountRows;
     highlight = { label: "Total", value: formatRand(t.total) };
     if (pct > 0 && pct < 100) {
       after = [
@@ -59,6 +72,7 @@ export default function ProjectDocument({
     const deposits = payments.filter((p) => p.kind === "deposit");
     const due = Math.max(0, t.deposit - t.paidDeposit);
     before = [
+      ...discountRows,
       { label: "Project total", value: formatRand(t.total) },
       { label: `Deposit (${pct}%)`, value: formatRand(t.deposit) },
       ...deposits.map((p) => ({ label: `Less paid ${formatDate(p.at)}`, value: `−${formatRand(p.amount)}` })),
@@ -67,6 +81,7 @@ export default function ProjectDocument({
     paid = due === 0;
   } else {
     before = [
+      ...discountRows,
       { label: "Project total", value: formatRand(t.total) },
       ...payments.map((p) => ({
         label: `Less ${p.kind === "deposit" ? "deposit" : "payment"} received ${formatDate(p.at)}`,

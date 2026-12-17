@@ -68,6 +68,13 @@ export interface Quote {
   /** Scope notes and terms shown to the client under the items. */
   notes: string;
   depositPercent: number;
+  /**
+   * Percentage taken off the once-off items, e.g. 50 for a sale. 0 / missing = none.
+   * The total, deposit and balance are worked out after it; the monthly fee is never discounted.
+   */
+  discountPercent?: number;
+  /** What the discount is called on the quote, e.g. "New-year sale". Falls back to "Discount". */
+  discountLabel?: string;
   validDays: number;
   /** Bumped every time the quote is sent, so the client always sees the latest. */
   version: number;

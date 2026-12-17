@@ -2,15 +2,23 @@ import { lineTotal } from "@/lib/quote/leads";
 import { formatRand } from "@/lib/quote/money";
 import type { Cents, MonthlyFee, QuoteItem } from "@/lib/quote/types";
 
-/** Quote items with their line totals, then the total and the deposit split. */
+/** Quote items with their line totals, any discount, then the total and the deposit split. */
 export default function QuoteLines({
   items,
+  subtotal,
+  discount = 0,
+  discountPercent = 0,
+  discountLabel = "Discount",
   total,
   deposit,
   depositPercent,
   monthly,
 }: {
   items: QuoteItem[];
+  subtotal?: Cents;
+  discount?: Cents;
+  discountPercent?: number;
+  discountLabel?: string;
   total: Cents;
   deposit: Cents;
   depositPercent: number;
@@ -45,6 +53,21 @@ export default function QuoteLines({
       </ul>
 
       <div className="mt-2 rounded-2xl border border-line bg-paper/70 p-5">
+        {discount > 0 && (
+          <dl className="mb-4 space-y-1.5 border-b border-line pb-4 text-sm">
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">Subtotal</dt>
+              <dd className="tabular-nums text-muted line-through decoration-ink/30">{formatRand(subtotal ?? total + discount)}</dd>
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <dt className="flex flex-wrap items-center gap-2 font-medium text-ink">
+                {discountLabel}
+                <span className="rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">{discountPercent}% off</span>
+              </dt>
+              <dd className="font-medium tabular-nums text-ink">−{formatRand(discount)}</dd>
+            </div>
+          </dl>
+        )}
         <div className="flex items-baseline justify-between gap-4">
           <span className="text-[15px] font-medium text-ink">Total</span>
           <span className="text-[28px] font-semibold leading-none tracking-tight tabular-nums text-ink">

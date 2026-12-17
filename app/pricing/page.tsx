@@ -18,7 +18,12 @@ import {
   Workflow,
   Zap,
 } from "@/components/icons";
+import SaleBadge from "@/components/SaleBadge";
 import { FROM_PRICE, quoteHref, whatsappLink } from "@/lib/site";
+import { SALE, SALE_ENDS, saleIsOn } from "@/lib/sale";
+
+// Re-rendered hourly so the sale notices switch off by themselves when the sale ends.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Pricing | ClearSite Studios",
@@ -109,6 +114,13 @@ export default function PricingPage() {
             Ask on WhatsApp
           </a>
         </div>
+        {saleIsOn() && (
+          <SaleBadge
+            href={quoteHref()}
+            text={`New-year sale — ${SALE.percent}% off builds booked by ${SALE_ENDS}`}
+            className="mt-6"
+          />
+        )}
       </PageHero>
 
       <main className="flex-1">
@@ -141,6 +153,11 @@ export default function PricingPage() {
                     <span className="text-6xl font-semibold tracking-tightest sm:text-7xl">{FROM_PRICE}</span>
                   </p>
                   <p className="mt-2 text-sm text-white/50">one-page website · once-off build price</p>
+                  {saleIsOn() && (
+                    <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-[12.5px] font-semibold text-ink">
+                      {SALE.percent}% off until {SALE_ENDS}
+                    </p>
+                  )}
                   <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/65">
                     A simple one-page site: your services or catalogue, contact details and a WhatsApp
                     button. Ideal for tradespeople and small service businesses that need to look

@@ -1,8 +1,22 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrowserFrame, PhoneFrame } from "./Frames";
-import { ArrowRight, Check, MapPin, Smartphone, WhatsApp } from "./icons";
-import { FROM_PRICE } from "@/lib/site";
+import SaleBadge from "./SaleBadge";
+import {
+  ArrowRight,
+  Bag,
+  Calendar,
+  Check,
+  ClipboardCheck,
+  FileText,
+  Gift,
+  Globe,
+  MapPin,
+  Smartphone,
+  WhatsApp,
+} from "./icons";
+import { FROM_PRICE, quoteHref } from "@/lib/site";
+import { SALE, SALE_ENDS, SALE_ENDS_LONG, saleIsOn } from "@/lib/sale";
 
 function Toast({
   icon,
@@ -36,6 +50,162 @@ function Toast({
   );
 }
 
+/** The everyday hero copy, shown whenever no sale is running. */
+function DefaultIntro() {
+  return (
+    <>
+      <Link
+        href="/#workflows"
+        className="rise group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3.5 text-[13px] text-white/70 backdrop-blur transition-colors hover:border-white/20 hover:text-white"
+      >
+        <span className="rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">New</span>
+        Custom business workflows
+        <ArrowRight size={14} className="text-white/40 transition-transform group-hover:translate-x-0.5" />
+      </Link>
+
+      <h1
+        className="rise mx-auto mt-7 max-w-[15ch] text-[42px] font-semibold leading-[1.02] tracking-tightest text-white sm:max-w-none sm:text-6xl lg:text-[82px]"
+        style={{ animationDelay: "80ms" }}
+      >
+        Websites that win customers.
+        <br className="hidden sm:block" />{" "}
+        <span className="serif-accent pr-1 text-lime">Workflows</span>{" "}
+        <span className="text-white/90">that run the rest.</span>
+      </h1>
+
+      <p
+        className="rise mx-auto mt-7 max-w-[620px] text-base leading-relaxed text-white/60 sm:text-lg"
+        style={{ animationDelay: "160ms" }}
+      >
+        ClearSite Studios designs fast, modern websites for South African businesses — and builds
+        the custom tools behind them, so quotes, approvals, invoices and payments stop living in
+        spreadsheets and WhatsApp threads.
+      </p>
+
+      <div
+        className="rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        style={{ animationDelay: "240ms" }}
+      >
+        <Link href="/quote" className="btn-lime btn-lg w-full sm:w-auto">
+          Get a quote
+          <ArrowRight size={17} className="btn-arrow" />
+        </Link>
+        <Link href="/portfolio" className="btn-ghost-dark btn-lg w-full sm:w-auto">
+          See the work
+        </Link>
+      </div>
+
+      <ul
+        className="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-white/45"
+        style={{ animationDelay: "320ms" }}
+      >
+        {[`One-page sites from ${FROM_PRICE}`, "Yours outright", "No lock-in"].map((t) => (
+          <li key={t} className="inline-flex items-center gap-1.5">
+            <Check size={14} strokeWidth={2.25} className="text-lime" />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/** Things a business could get done before the new year — each opens the quote form ready to go. */
+const ideas = [
+  { icon: Globe, title: "A website that wins customers", body: "Get found on Google and turn visits into enquiries.", href: quoteHref("website") },
+  { icon: Bag, title: "An online store", body: "Sell around the clock, with EFT and card payments.", href: quoteHref("store") },
+  { icon: FileText, title: "Quotes & invoices", body: "Send a proper quote from your phone in minutes.", href: quoteHref("workflow", "quotes") },
+  { icon: Gift, title: "Loyalty rewards", body: "Points and rewards that keep regulars coming back.", href: quoteHref("workflow", "loyalty") },
+  { icon: Calendar, title: "Online bookings", body: "Customers book themselves, and get reminders.", href: quoteHref("workflow", "bookings") },
+  { icon: ClipboardCheck, title: "Job tracking", body: "Every job from first enquiry to paid, in one place.", href: quoteHref("workflow", "jobs") },
+];
+
+/** Hero copy while the new-year sale runs (see lib/sale.ts). */
+function SaleIntro() {
+  return (
+    <>
+      <SaleBadge href={quoteHref()} className="rise" />
+
+      <h1
+        className="rise mx-auto mt-7 max-w-[13ch] text-[42px] font-semibold leading-[1.02] tracking-tightest text-white sm:max-w-none sm:text-6xl lg:text-[82px]"
+        style={{ animationDelay: "80ms" }}
+      >
+        Be ready for 2027
+        <br className="hidden sm:block" />{" "}
+        <span className="serif-accent pr-1 text-lime">at half price.</span>
+      </h1>
+
+      <p
+        className="rise mx-auto mt-7 max-w-[640px] text-base leading-relaxed text-white/60 sm:text-lg"
+        style={{ animationDelay: "160ms" }}
+      >
+        My new-year sale takes {SALE.percent}% off every website, online store and business system booked by{" "}
+        {SALE_ENDS}. Pick what would make next year easier — I&apos;ll quote it, build it and hand it over,
+        yours outright.
+      </p>
+
+      <div
+        className="rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        style={{ animationDelay: "240ms" }}
+      >
+        <Link href={quoteHref()} className="btn-lime btn-lg w-full sm:w-auto">
+          Claim {SALE.percent}% off
+          <ArrowRight size={17} className="btn-arrow" />
+        </Link>
+        <Link href="/portfolio" className="btn-ghost-dark btn-lg w-full sm:w-auto">
+          See the work
+        </Link>
+      </div>
+
+      <div className="rise mx-auto mt-12 max-w-[920px]" style={{ animationDelay: "320ms" }}>
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+          What could help your business in 2027?
+        </p>
+        <ul className="mt-4 grid grid-cols-2 gap-2.5 text-left sm:grid-cols-3 sm:gap-3">
+          {ideas.map((idea) => (
+            <li key={idea.title}>
+              <Link
+                href={idea.href}
+                className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur transition-colors hover:border-lime/40 hover:bg-white/[0.07] sm:p-4"
+              >
+                <span className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-lime/10 text-lime">
+                    <idea.icon size={18} />
+                  </span>
+                  <ArrowRight
+                    size={15}
+                    className="text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-lime"
+                  />
+                </span>
+                <span className="mt-3 block text-[14.5px] font-semibold leading-snug tracking-tight text-white">
+                  {idea.title}
+                </span>
+                <span className="mt-1 block text-[12.5px] leading-snug text-white/50 sm:text-[13px]">{idea.body}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul
+        className="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-white/45"
+        style={{ animationDelay: "380ms" }}
+      >
+        {[`One-page sites from ${FROM_PRICE}`, "Yours outright", "No lock-in"].map((t) => (
+          <li key={t} className="inline-flex items-center gap-1.5">
+            <Check size={14} strokeWidth={2.25} className="text-lime" />
+            {t}
+          </li>
+        ))}
+      </ul>
+      <p className="rise mx-auto mt-3 max-w-xl text-[12px] leading-relaxed text-white/35" style={{ animationDelay: "380ms" }}>
+        {SALE.percent}% off the once-off build price on quotes accepted by {SALE_ENDS_LONG}. Optional monthly hosting
+        &amp; support plans aren&apos;t discounted.
+      </p>
+    </>
+  );
+}
+
 export default function Hero() {
   return (
     <section className="grain relative overflow-hidden bg-ink text-white">
@@ -59,58 +229,7 @@ export default function Hero() {
       />
 
       <div className="container-site relative z-10 pt-32 text-center sm:pt-40 lg:pt-44">
-        <Link
-          href="/#workflows"
-          className="rise group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3.5 text-[13px] text-white/70 backdrop-blur transition-colors hover:border-white/20 hover:text-white"
-        >
-          <span className="rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">New</span>
-          Custom business workflows
-          <ArrowRight size={14} className="text-white/40 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-
-        <h1
-          className="rise mx-auto mt-7 max-w-[15ch] text-[42px] font-semibold leading-[1.02] tracking-tightest text-white sm:max-w-none sm:text-6xl lg:text-[82px]"
-          style={{ animationDelay: "80ms" }}
-        >
-          Websites that win customers.
-          <br className="hidden sm:block" />{" "}
-          <span className="serif-accent pr-1 text-lime">Workflows</span>{" "}
-          <span className="text-white/90">that run the rest.</span>
-        </h1>
-
-        <p
-          className="rise mx-auto mt-7 max-w-[620px] text-base leading-relaxed text-white/60 sm:text-lg"
-          style={{ animationDelay: "160ms" }}
-        >
-          ClearSite Studios designs fast, modern websites for South African businesses — and builds
-          the custom tools behind them, so quotes, approvals, invoices and payments stop living in
-          spreadsheets and WhatsApp threads.
-        </p>
-
-        <div
-          className="rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-          style={{ animationDelay: "240ms" }}
-        >
-          <Link href="/quote" className="btn-lime btn-lg w-full sm:w-auto">
-            Get a quote
-            <ArrowRight size={17} className="btn-arrow" />
-          </Link>
-          <Link href="/portfolio" className="btn-ghost-dark btn-lg w-full sm:w-auto">
-            See the work
-          </Link>
-        </div>
-
-        <ul
-          className="rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-white/45"
-          style={{ animationDelay: "320ms" }}
-        >
-          {[`One-page sites from ${FROM_PRICE}`, "Yours outright", "No lock-in"].map((t) => (
-            <li key={t} className="inline-flex items-center gap-1.5">
-              <Check size={14} strokeWidth={2.25} className="text-lime" />
-              {t}
-            </li>
-          ))}
-        </ul>
+        {saleIsOn() ? <SaleIntro /> : <DefaultIntro />}
       </div>
 
       {/* Product composition — half on ink, half on paper */}

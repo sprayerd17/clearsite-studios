@@ -46,8 +46,10 @@ export const FROM_PRICE = "R399";
 /** Where every "Get a quote" button points. Add ?service=website|redesign|store|workflow to preselect. */
 export const QUOTE_PATH = "/quote";
 
-export function quoteHref(service?: "website" | "redesign" | "store" | "workflow"): string {
-  return service ? `${QUOTE_PATH}?service=${service}` : QUOTE_PATH;
+/** The quote form, optionally with a service (and, for workflows, a need) pre-selected. */
+export function quoteHref(service?: "website" | "redesign" | "store" | "workflow", need?: string): string {
+  if (!service) return QUOTE_PATH;
+  return `${QUOTE_PATH}?service=${service}${need ? `&need=${encodeURIComponent(need)}` : ""}`;
 }
 
 export const WORKFLOW_MESSAGE =

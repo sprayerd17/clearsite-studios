@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { mutateLead } from "@/lib/firebase/data";
-import { draftItems, lineTotal } from "@/lib/quote/leads";
+import { discountPercentOf, draftItems, quoteSums } from "@/lib/quote/leads";
 import { formatRand } from "@/lib/quote/money";
 import type { Cents, Lead, PriceItem, QuoteItem, Settings } from "@/lib/quote/types";
 import { openAfterSave, templateLink } from "../format";
@@ -13,6 +13,9 @@ export interface QuoteDraft {
   items: QuoteItem[];
   notes: string;
   depositPercent: number;
+  /** 0 = no discount. Taken off the once-off items only. */
+  discountPercent: number;
+  discountLabel: string;
   validDays: number;
   /** 0 = no monthly fee. */
   monthlyAmount: Cents;
@@ -25,6 +28,8 @@ function fromLead(lead: Lead): QuoteDraft {
     items,
     notes,
     depositPercent,
+    discountPercent: discountPercentOf(lead.quote),
+    discountLabel: lead.quote.discountLabel ?? "",
     validDays,
     monthlyAmount: monthly?.amount ?? 0,
     monthlyDescription: monthly?.description ?? "",
@@ -33,9 +38,11 @@ function fromLead(lead: Lead): QuoteDraft {
 
 /** The draft as it's stored on the lead's quote. */
 function toQuoteFields(d: QuoteDraft) {
-  const { monthlyAmount, monthlyDescription, ...rest } = d;
+  const { monthlyAmount, monthlyDescription, discountPercent, discountLabel, ...rest } = d;
   return {
     ...rest,
+    discountPercent: discountPercent > 0 ? discountPercent : 0,
+    discountLabel: discountPercent > 0 ? discountLabel.trim() : "",
     monthly: monthlyAmount > 0 ? { amount: monthlyAmount, description: monthlyDescription.trim() } : null,
   };
 }
@@ -45,12 +52,19 @@ function totalText(total: Cents, d: QuoteDraft): string {
   return d.monthlyAmount > 0 ? `${formatRand(total)} + ${formatRand(d.monthlyAmount)}/month` : formatRand(total);
 }
 
+/** " after 50% off" — added to the quote history so the discount is on record. */
+function discountNote(d: QuoteDraft): string {
+  return d.discountPercent > 0 ? ` after ${d.discountPercent}% off` : "";
+}
+
 /** Stable string for comparing drafts (Firestore doesn't keep key order). */
 function keyOf(d: QuoteDraft): string {
   return JSON.stringify([
     d.items.map((i) => [i.id, i.priceId ?? null, i.name, i.description, i.qty, i.unit]),
     d.notes,
     d.depositPercent,
+    d.discountPercent,
+    d.discountPercent > 0 ? d.discountLabel : "",
     d.validDays,
     d.monthlyAmount,
     d.monthlyAmount > 0 ? d.monthlyDescription : "",
@@ -62,6 +76,7 @@ function clean(d: QuoteDraft): QuoteDraft {
     ...d,
     notes: d.notes.trim(),
     monthlyDescription: d.monthlyDescription.trim(),
+    discountLabel: d.discountLabel.trim(),
     items: d.items.map((i) => ({ ...i, name: i.name.trim(), description: i.description.trim() })),
   };
 }
@@ -88,7 +103,7 @@ export function useQuoteDraft(lead: Lead, settings: Settings, prices: PriceItem[
   }
 
   const dirty = keyOf(draft) !== savedKey;
-  const total = draft.items.reduce((sum, i) => sum + lineTotal(i), 0);
+  const { subtotal, discount, total } = quoteSums(draft);
   const deposit = Math.round((total * draft.depositPercent) / 100);
   const zeroPriced = draft.items.filter((i) => i.unit === 0 || i.qty === 0).length;
   const action = useAction();
@@ -179,7 +194,9 @@ export function useQuoteDraft(lead: Lead, settings: Settings, prices: PriceItem[
               },
             };
           },
-          resend ? `Sent updated quote v${version} (${totalText(total, next)})` : `Sent the quote (${totalText(total, next)})`,
+          resend
+            ? `Sent updated quote v${version} (${totalText(total, next)}${discountNote(next)})`
+            : `Sent the quote (${totalText(total, next)}${discountNote(next)})`,
         ),
       key,
     );
@@ -195,6 +212,8 @@ export function useQuoteDraft(lead: Lead, settings: Settings, prices: PriceItem[
   return {
     draft,
     dirty,
+    subtotal,
+    discount,
     total,
     deposit,
     zeroPriced,

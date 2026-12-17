@@ -3,7 +3,17 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Check, Plus, Refresh, Search, WhatsApp, X } from "@/components/icons";
-import { lineTotal, formatDate, formatDateTime, monthlyAmount, quoteExpiresAt } from "@/lib/quote/leads";
+import {
+  discountName,
+  discountPercentOf,
+  lineTotal,
+  formatDate,
+  formatDateTime,
+  monthlyAmount,
+  quoteExpiresAt,
+  quoteSums,
+} from "@/lib/quote/leads";
+import { SALE, saleIsOn } from "@/lib/sale";
 import { formatRand } from "@/lib/quote/money";
 import { newId } from "@/lib/quote/ids";
 import type { Lead, PriceItem, QuoteItem } from "@/lib/quote/types";
@@ -81,7 +91,7 @@ export function QuoteCard({
 /* ─── Read-only ─────────────────────────────────────────────────────────── */
 
 function ReadOnly({ lead }: { lead: Lead }) {
-  const total = lead.quote.items.reduce((s, i) => s + lineTotal(i), 0);
+  const { subtotal, discount, total } = quoteSums(lead.quote);
   const deposit = Math.round((total * lead.quote.depositPercent) / 100);
   return (
     <div className="space-y-4">
@@ -112,6 +122,10 @@ function ReadOnly({ lead }: { lead: Lead }) {
         </div>
       )}
       <Totals
+        subtotal={subtotal}
+        discount={discount}
+        discountPercent={discountPercentOf(lead.quote)}
+        discountLabel={discountName(lead.quote)}
         total={total}
         deposit={deposit}
         depositPercent={lead.quote.depositPercent}
@@ -219,6 +233,54 @@ function Editor({ lead, quote, onStopEdit }: { lead: Lead; quote: QuoteDraftApi;
       <div className="rounded-2xl border border-line bg-paper/50 p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
+            <p className="font-medium text-ink">Discount</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted">
+              Takes a percentage off the once-off items. The client sees the full price, the discount and the new
+              total; the deposit and balance are worked out from the new total. The monthly fee isn&apos;t discounted.
+            </p>
+          </div>
+          {saleIsOn() && draft.discountPercent !== SALE.percent && (
+            <Button
+              size="sm"
+              variant="ghost"
+              className="shrink-0"
+              onClick={() => quote.update({ discountPercent: SALE.percent, discountLabel: SALE.name })}
+            >
+              Apply {SALE.percent}% sale
+            </Button>
+          )}
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-[180px_1fr]">
+          <Field label="Discount">
+            <NumberInput
+              value={draft.discountPercent}
+              onChange={(n) =>
+                quote.update({
+                  discountPercent: n,
+                  // Name it the first time a percentage goes in.
+                  discountLabel: draft.discountLabel || (n > 0 ? (saleIsOn() ? SALE.name : "Discount") : ""),
+                })
+              }
+              min={0}
+              max={100}
+              suffix="%"
+              aria-label="Discount percentage"
+            />
+          </Field>
+          <Field label="Shown to the client as">
+            <Input
+              value={draft.discountLabel}
+              onChange={(e) => quote.update({ discountLabel: e.target.value })}
+              placeholder="Discount"
+              disabled={draft.discountPercent <= 0}
+            />
+          </Field>
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-line bg-paper/50 p-4">
+        <div className="flex items-start justify-between gap-3">
+          <div>
             <p className="font-medium text-ink">Monthly fee</p>
             <p className="mt-0.5 text-xs leading-relaxed text-muted">
               Shown on the quote as a separate monthly amount — not part of the total or deposit. Leave at R0 for none.
@@ -251,6 +313,10 @@ function Editor({ lead, quote, onStopEdit }: { lead: Lead; quote: QuoteDraftApi;
       </div>
 
       <Totals
+        subtotal={quote.subtotal}
+        discount={quote.discount}
+        discountPercent={draft.discountPercent}
+        discountLabel={draft.discountLabel.trim() || "Discount"}
         total={quote.total}
         deposit={quote.deposit}
         depositPercent={draft.depositPercent}
@@ -361,6 +427,10 @@ function ItemRow({
 }
 
 function Totals({
+  subtotal,
+  discount,
+  discountPercent,
+  discountLabel,
   total,
   deposit,
   depositPercent,
@@ -368,6 +438,10 @@ function Totals({
   monthly = 0,
   monthlyDescription,
 }: {
+  subtotal: number;
+  discount: number;
+  discountPercent: number;
+  discountLabel: string;
   total: number;
   deposit: number;
   depositPercent: number;
@@ -377,6 +451,20 @@ function Totals({
 }) {
   return (
     <div className="rounded-2xl bg-ink px-5 py-4 text-white">
+      {discount > 0 && (
+        <div className="mb-3 space-y-1.5 border-b border-white/10 pb-3 text-sm">
+          <div className="flex justify-between gap-3">
+            <span className="text-white/60">Subtotal</span>
+            <span className="tabular-nums">{formatRand(subtotal)}</span>
+          </div>
+          <div className="flex justify-between gap-3">
+            <span className="text-white/60">
+              {discountLabel} ({discountPercent}% off)
+            </span>
+            <span className="tabular-nums text-lime">−{formatRand(discount)}</span>
+          </div>
+        </div>
+      )}
       <div className="flex items-baseline justify-between gap-3">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">Total</p>
         <p className="text-2xl font-semibold tabular-nums tracking-[-0.02em]">{formatRand(total)}</p>

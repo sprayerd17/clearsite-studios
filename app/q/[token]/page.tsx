@@ -35,6 +35,8 @@ import QuoteLines from "@/components/project/QuoteLines";
 import { CheckRow, Label, SectionCard } from "@/components/project/ui";
 import { isFirebaseConfigured } from "@/lib/firebase/admin";
 import {
+  discountName,
+  discountPercentOf,
   formatDate,
   invoiceNumber,
   monthlyAmount,
@@ -287,7 +289,17 @@ function Quoted({ view }: { view: View }) {
         </p>
 
         <div className="mt-8">
-          <QuoteLines items={lead.quote.items} total={t.total} deposit={t.deposit} depositPercent={lead.quote.depositPercent} monthly={lead.quote.monthly} />
+          <QuoteLines
+            items={lead.quote.items}
+            subtotal={t.subtotal}
+            discount={t.discount}
+            discountPercent={discountPercentOf(lead.quote)}
+            discountLabel={discountName(lead.quote)}
+            total={t.total}
+            deposit={t.deposit}
+            depositPercent={lead.quote.depositPercent}
+            monthly={lead.quote.monthly}
+          />
         </div>
 
         {lead.quote.notes.trim() && (

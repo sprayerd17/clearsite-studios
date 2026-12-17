@@ -24,6 +24,7 @@ import { newToken } from "@/lib/quote/ids";
 import { FIRST_LEAD_NUMBER, draftItems, normalizeLead } from "@/lib/quote/leads";
 import type { Brief, Contact, Lead, LeadData, LeadSource, PriceItem, Settings } from "@/lib/quote/types";
 import { fb } from "./client";
+import { saleQuoteDiscount } from "@/lib/sale";
 
 type OnError = (e: Error) => void;
 
@@ -110,6 +111,8 @@ export async function createLead(input: NewLeadInput, settings: Settings, prices
         depositPercent: settings.depositPercent,
         validDays: settings.quoteValidDays,
         version: 0,
+        // While the sale runs, new quotes start with its discount (editable per quote).
+        ...saleQuoteDiscount(now),
       },
       payments: [],
       proofOfPayment: [],

@@ -127,6 +127,8 @@ export const QUESTIONS: Question[] = [
       { value: "stock", label: "Stock & inventory" },
       { value: "staff", label: "Staff & job cards" },
       { value: "reports", label: "Reports & dashboards" },
+      { value: "loyalty", label: "Loyalty rewards for regulars" },
+      { value: "followups", label: "Reminders & follow-ups" },
       { value: "other", label: "Something else" },
     ],
   },

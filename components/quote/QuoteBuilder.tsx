@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { submitBrief, type BriefInput, type SubmitResult } from "@/app/quote/actions";
-import { BUDGETS, PREFERRED_CONTACT, SERVICES, TIMELINES, briefSummary, visibleQuestions, type Question } from "@/lib/quote/brief";
+import { BUDGETS, PREFERRED_CONTACT, QUESTIONS, SERVICES, TIMELINES, briefSummary, visibleQuestions, type Question } from "@/lib/quote/brief";
 import type { PreferredContact, ServiceKey } from "@/lib/quote/types";
 import { whatsappLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
@@ -40,6 +40,9 @@ import {
 } from "./draft";
 import { ChipGroup, FieldError, Group, IconPills, OptionTiles, TextField, fieldId } from "./fields";
 import styles from "./quote.module.css";
+
+/** Workflow needs a link can pre-tick, e.g. /quote?service=workflow&need=loyalty. */
+const WORKFLOW_NEEDS = new Set(QUESTIONS.find((q) => q.id === "processes")?.options?.map((o) => o.value) ?? []);
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -84,10 +87,14 @@ export default function QuoteBuilder() {
   const router = useRouter();
   const params = useSearchParams();
   const paramService = params.get("service");
+  // ?need=loyalty (from the home page examples) pre-ticks that workflow need.
+  const paramNeed = params.get("need");
+  const needOk = paramService === "workflow" && !!paramNeed && WORKFLOW_NEEDS.has(paramNeed);
 
   const [draft, setDraft] = useState<Draft>(() => ({
     ...EMPTY_DRAFT,
     services: isServiceKey(paramService) ? [paramService] : [],
+    answers: needOk && paramNeed ? { processes: [paramNeed] } : ({} as Draft["answers"]),
   }));
   const [ready, setReady] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -116,6 +123,7 @@ export default function QuoteBuilder() {
       setDraft((current) => ({
         ...saved,
         services: saved.services.length ? saved.services : current.services,
+        answers: saved.services.length ? saved.answers : { ...saved.answers, ...current.answers },
       }));
     }
     setReady(true);

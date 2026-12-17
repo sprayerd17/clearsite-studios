@@ -184,6 +184,7 @@ export function NextStep({
           <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm">
             <span className="text-white/60">
               {quote.draft.items.length} item{quote.draft.items.length === 1 ? "" : "s"}
+              {quote.draft.discountPercent > 0 && <span className="text-lime"> · {quote.draft.discountPercent}% off</span>}
               {quote.dirty && <span className="text-amber-300"> · unsaved edits included</span>}
             </span>
             <span className="font-semibold tabular-nums">

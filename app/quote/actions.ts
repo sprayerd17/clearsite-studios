@@ -8,6 +8,7 @@ import { FIRST_LEAD_NUMBER, draftItems } from "@/lib/quote/leads";
 import { isValidPhone, normalizePhone } from "@/lib/quote/phone";
 import type { Brief, Contact, LeadData, PriceItem, ServiceKey, Settings } from "@/lib/quote/types";
 import { notifyNewLead } from "@/lib/server/notify";
+import { saleQuoteDiscount } from "@/lib/sale";
 
 /** What the quote builder sends. Everything is re-checked here — never trust the browser. */
 export interface BriefInput {
@@ -150,6 +151,8 @@ export async function submitBrief(input: BriefInput): Promise<SubmitResult> {
           depositPercent: settings.depositPercent,
           validDays: settings.quoteValidDays,
           version: 0,
+          // While the sale runs, new quotes start with its discount (editable per quote).
+          ...saleQuoteDiscount(now),
         },
         payments: [],
         proofOfPayment: [],

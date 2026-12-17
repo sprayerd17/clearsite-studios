@@ -6,7 +6,12 @@ import { Check } from "@/components/icons";
 import QuoteBuilder from "@/components/quote/QuoteBuilder";
 import QuoteBuilderSkeleton from "@/components/quote/QuoteBuilderSkeleton";
 import QuoteSidebar from "@/components/quote/QuoteSidebar";
+import SaleBadge from "@/components/SaleBadge";
 import { FROM_PRICE } from "@/lib/site";
+import { SALE_ENDS, saleIsOn } from "@/lib/sale";
+
+// Re-rendered hourly so the sale notice switches off by itself when the sale ends.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Get a quote | ClearSite Studios",
@@ -48,13 +53,19 @@ export default function QuotePage() {
             className="rise mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60"
             style={{ animationDelay: "240ms" }}
           >
-            {[`One-page sites from ${FROM_PRICE}`,"Yours outright", "No obligation"].map((t) => (
+            {[`One-page sites from ${FROM_PRICE}`, "Yours outright", "No obligation"].map((t) => (
               <li key={t} className="inline-flex items-center gap-2">
                 <Check size={15} strokeWidth={2.4} className="text-lime" />
                 {t}
               </li>
             ))}
           </ul>
+          {saleIsOn() && (
+            <SaleBadge
+              text={`New-year sale — taken off your quote until ${SALE_ENDS}`}
+              className="rise mt-6"
+            />
+          )}
         </div>
       </section>
 

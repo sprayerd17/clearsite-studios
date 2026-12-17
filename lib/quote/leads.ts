@@ -58,8 +58,34 @@ export function lineTotal(item: QuoteItem): Cents {
   return Math.round(item.qty * item.unit);
 }
 
-export interface Totals {
+/** 0–100; missing or invalid means no discount. */
+export function discountPercentOf(quote: Pick<Quote, "discountPercent">): number {
+  const pct = Number(quote.discountPercent);
+  return Number.isFinite(pct) ? Math.min(100, Math.max(0, pct)) : 0;
+}
+
+/** "New-year sale" / "Discount" — how the discount line is labelled on the quote. */
+export function discountName(quote: Pick<Quote, "discountLabel">): string {
+  return quote.discountLabel?.trim() || "Discount";
+}
+
+export interface QuoteSums {
+  /** The once-off items before any discount. */
+  subtotal: Cents;
+  /** Amount taken off (0 when there's no discount). */
+  discount: Cents;
+  /** What the client pays for the once-off work: subtotal − discount. */
   total: Cents;
+}
+
+/** Subtotal, discount and total for a quote's once-off items. The monthly fee is never included. */
+export function quoteSums(quote: Pick<Quote, "items" | "discountPercent">): QuoteSums {
+  const subtotal = quote.items.reduce((sum, i) => sum + lineTotal(i), 0);
+  const discount = Math.round((subtotal * discountPercentOf(quote)) / 100);
+  return { subtotal, discount, total: subtotal - discount };
+}
+
+export interface Totals extends QuoteSums {
   deposit: Cents;
   paidDeposit: Cents;
   paidBalance: Cents;
@@ -72,7 +98,7 @@ export interface Totals {
 }
 
 export function totals(lead: Pick<LeadData, "quote" | "payments" | "status">): Totals {
-  const total = lead.quote.items.reduce((sum, i) => sum + lineTotal(i), 0);
+  const { subtotal, discount, total } = quoteSums(lead.quote);
   const deposit = Math.round((total * lead.quote.depositPercent) / 100);
   const sum = (kind: PaymentKind) => lead.payments.filter((p) => p.kind === kind).reduce((s, p) => s + p.amount, 0);
   const paidDeposit = sum("deposit");
@@ -89,7 +115,7 @@ export function totals(lead: Pick<LeadData, "quote" | "payments" | "status">): T
     dueNow = outstanding;
     dueKind = "balance";
   }
-  return { total, deposit, paidDeposit, paidBalance, paid, outstanding, dueNow, dueKind };
+  return { subtotal, discount, total, deposit, paidDeposit, paidBalance, paid, outstanding, dueNow, dueKind };
 }
 
 /** The monthly fee on a quote, or 0 if there isn't one. Never part of the once-off total or deposit. */
@@ -98,8 +124,8 @@ export function monthlyAmount(quote: Pick<Quote, "monthly">): Cents {
 }
 
 /** "R4,560.00" or "R4,560.00 + R350.00/month" — for messages, history and summaries. */
-export function quoteTotalText(quote: Pick<Quote, "items" | "monthly">): string {
-  const total = quote.items.reduce((sum, i) => sum + lineTotal(i), 0);
+export function quoteTotalText(quote: Pick<Quote, "items" | "monthly" | "discountPercent">): string {
+  const { total } = quoteSums(quote);
   const monthly = monthlyAmount(quote);
   return monthly ? `${formatRand(total)} + ${formatRand(monthly)}/month` : formatRand(total);
 }
